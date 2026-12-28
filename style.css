@@ -83,13 +83,13 @@ footer .social { margin-top: 24px; }
 footer p { margin: 12px 0 0; font: 13px var(--mono); color: var(--faint); }
 
 /* Hero photo: photo.style in the YAML picks pin, tape or round. */
-.photo { position: relative; margin: 0; width: 168px; }
-.photo img, .photo .initials { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.photo { position: relative; margin: 0; width: 240px; }
+.photo img, .photo .initials { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .photo .initials { display: grid; place-items: center; font: 700 56px/1 var(--display); letter-spacing: -.04em; color: #f6f5f1;
   background: radial-gradient(circle at 30% 25%, #8a3510, #151515 75%); }
 .photo figcaption { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 13px var(--mono); color: var(--faint); }
 
-.photo-pin { padding: 10px 10px 36px; background: var(--card); box-shadow: var(--shadow); transform: rotate(3deg); transition: transform .3s ease; }
+.photo-pin { padding: 10px; background: var(--card); box-shadow: var(--shadow); transform: rotate(3deg); transition: transform .3s ease; }
 .photo-pin::before { content: ""; position: absolute; top: -9px; left: 50%; z-index: 1; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #ff8a5c, #d9480f 45%, #7c2d0a); box-shadow: 1px 3px 4px rgb(0 0 0 / .35); }
 .photo-pin::after { content: ""; position: absolute; top: 4px; left: 50%; width: 2px; height: 6px; margin-left: 2px; background: rgb(0 0 0 / .25); transform: rotate(25deg); }
@@ -103,16 +103,18 @@ footer p { margin: 12px 0 0; font: 13px var(--mono); color: var(--faint); }
 .photo-tape:hover { transform: rotate(0deg); }
 :root[data-theme="dark"] .photo-tape::before, :root[data-theme="dark"] .photo-tape::after { background: color-mix(in srgb, #9a917d 55%, transparent); }
 
-.photo-round { width: 152px; }
+.photo-round { width: 220px; }
 .photo-round img, .photo-round .initials { border-radius: 50%; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent); }
 :root[data-theme="dark"] .photo-pin, :root[data-theme="dark"] .photo-tape { --card: #26272c; }
 .photo-round figcaption { position: static; margin-top: 12px; }
+
+@media (max-width: 819px) and (min-width: 641px) { .hero .photo { width: 184px; } }
 
 @media (prefers-reduced-motion: reduce) { .photo { transition: none; } }
 
 @media (max-width: 640px) {
   .hero { grid-template-columns: 1fr; padding-top: 72px; }
-  .hero .photo { grid-column: 1; grid-row: 1; width: 128px; margin: 0 0 20px 6px; }
+  .hero .photo { grid-column: 1; grid-row: 1; width: 200px; margin: 0 0 24px 6px; }
   .hero .intro { grid-row: 2; }
   .photo .initials { font-size: 44px; }
 }
